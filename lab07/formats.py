@@ -26,7 +26,7 @@ def _parse_yaml_scalar(val: str):
     except ValueError:
         pass
     try:
-        return float(val)
+        return float(val.replace(",", "."))
     except ValueError:
         pass
     return val
