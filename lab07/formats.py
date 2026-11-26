@@ -4,9 +4,10 @@ def csv_to_records(text: str) -> list[dict]:
     lines = [line for line in text.splitlines() if line.strip()]
     if not lines:
         return []
-    headers = [h.strip() for h in lines.split(",")]
+    first_line, *rest_lines = lines
+    headers = [h.strip() for h in first_line.split(",")]
     records = []
-    for line in lines[1:]:
+    for line in rest_lines:
         values = [v.strip() for v in line.split(",")]
         record = {}
         for i, header in enumerate(headers):
@@ -36,13 +37,13 @@ def parse_settings(lines: list[str]) -> dict:
     result = {}
     current_list_key = None
     for raw_line in lines:
-        line = raw_line.split("#", 1).strip()
+        before_comment, *_ = raw_line.split("#", 1)
+        line = before_comment.strip()
         if not line:
             continue
         if line.startswith("- "):
             if current_list_key is not None:
-                item_val = line[2:].strip()
-                result[current_list_key].append(_parse_yaml_scalar(item_val))
+                result[current_list_key].append(line[2:].strip())
         elif line == "-":
             if current_list_key is not None:
                 result[current_list_key].append("")
