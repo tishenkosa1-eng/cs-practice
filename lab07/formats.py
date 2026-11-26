@@ -4,7 +4,7 @@ def csv_to_records(text: str) -> list[dict]:
     lines = [line for line in text.splitlines() if line.strip()]
     if not lines:
         return []
-    headers = [h.strip() for h in lines[0].split(",")]
+    headers = [h.strip() for h in lines.split(",")]
     records = []
     for line in lines[1:]:
         values = [v.strip() for v in line.split(",")]
@@ -21,21 +21,22 @@ def _parse_yaml_scalar(val: str):
         return True
     if lower in ("false", "no"):
         return False
-    try:
-        return int(val)
-    except ValueError:
-        pass
-    try:
-        return float(val.replace(",", "."))
-    except ValueError:
-        pass
+    if "_" not in val and lower not in ("nan", "inf", "+inf", "-inf", "infinity", "+infinity", "-infinity"):
+        try:
+            return int(val)
+        except ValueError:
+            pass
+        try:
+            return float(val)
+        except ValueError:
+            pass
     return val
 
 def parse_settings(lines: list[str]) -> dict:
     result = {}
     current_list_key = None
     for raw_line in lines:
-        line = raw_line.split("#", 1)[0].strip()
+        line = raw_line.split("#", 1).strip()
         if not line:
             continue
         if line.startswith("- "):
