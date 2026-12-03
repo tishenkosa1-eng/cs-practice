@@ -37,3 +37,60 @@ print("Первая строка:", temperatures[0])
 print("Последний столбец:", temperatures[:, -1])
 print("Первые две строки без первого столбца:\n", temperatures[:2, 1:])
 print("Центральный фрагмент 2x2:\n", temperatures[:2, 1:3])
+# === Задание 4. Прямоугольные срезы ===
+print("\n--- Задание 4 ---")
+matrix = np.arange(1, 26).reshape(5, 5)
+
+part1 = matrix[:3]
+print("Первые три строки:\n", part1, "\nshape:", part1.shape)
+
+part2 = matrix[-2:]
+print("Последние две строки:\n", part2, "\nshape:", part2.shape)
+
+part3 = matrix[:, :2]
+print("Первые два столбца:\n", part3, "\nshape:", part3.shape)
+
+part4 = matrix[1:4, 2:5]
+print("Строки 1–3, столбцы 2–4:\n", part4, "\nshape:", part4.shape)
+
+part5 = matrix[-2:, -2:]
+print("Угловой блок 2x2 в правом нижнем углу:\n", part5, "\nshape:", part5.shape)
+
+# === Задание 5. Изменение массива с помощью срезов ===
+print("\n--- Задание 5 ---")
+vector = np.array([10, 20, 30, 40, 50])
+vector[1:4] = 0
+small_matrix = np.arange(1, 10).reshape(3, 3)
+small_matrix[0, :] = -1
+small_matrix[1:, 1:] = 9
+
+changed_hours = hours.copy()
+changed_hours[2:5] = 99
+changed_hours[1::2] = -1
+
+print("changed_hours:", changed_hours)
+print("Исходный hours:", hours)
+# Метод .copy() нужен для создания независимой копии массива в памяти.
+# Без него простое присваивание (changed_hours = hours) создало бы лишь ссылку на тот же объект,
+# и изменения в changed_hours перезаписали бы исходный массив hours.
+
+changed_matrix = matrix.copy()
+changed_matrix[1, :] = 0
+changed_matrix[:, -1] = -1
+changed_matrix[1:4, 1:4] = 100
+
+print("changed_matrix:\n", changed_matrix)
+print("Исходный matrix:\n", matrix)
+
+# === Задание 6. Изменение формы ===
+print("\n--- Задание 6 ---")
+numbers = np.arange(12)
+table = numbers.reshape(3, 4)
+transposed = table.T
+
+print("Форма numbers:", numbers.shape)
+print("Форма table:", table.shape)
+print("Форма transposed:", transposed.shape)
+# reshape(3, 4) работает, так как произведение новых размеров равно исходному количеству элементов: 3 * 4 = 12.
+# reshape(5, 3) вызовет ошибку ValueError, потому что для такой матрицы требуется 5 * 3 = 15 элементов, а в массиве их только 12.
+
