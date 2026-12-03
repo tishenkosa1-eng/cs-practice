@@ -24,10 +24,7 @@ print("В обратном порядке:", hours[::-1])
 
 # === Задание 3. Строки и столбцы таблицы ===
 print("\n--- Задание 3 ---")
-temperatures = np.array([,
- ,
- ,
-])
+temperatures = np.array([[12, 14, 13, 15], [11, 13, 16, 17], [10, 12, 15, 18]])
 
 print("Форма:", temperatures.shape)
 print("Число измерений:", temperatures.ndim)
